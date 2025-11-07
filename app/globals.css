@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 放到 base：通用元素/變數 */
+@layer base {
+  :root {
+    --bg: #ffffff;
+    --fg: #0a0a0a;
+  }
+  html, body { height: 100%; }
+  body { color: var(--fg); background: var(--bg); }
+}
+
+/* 放到 components：自訂 class + @apply */
+@layer components {
+  .container { @apply mx-auto max-w-6xl px-6; }
+  .nav-link { @apply text-sm text-gray-600 hover:text-black transition; }
+  .section-title { @apply text-2xl md:text-3xl font-semibold; }
+  .card { @apply rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition; }
+  .card-pad { @apply p-4 md:p-6; }
+  .badge { @apply text-xs px-2 py-1 rounded-full border; }
+  footer a { @apply underline hover:no-underline; }
+}
+
+/* 需要純 CSS（非 @apply）的也可以放 components 或 utilities */
+@layer components {
+  .gradient-text {
+    background: linear-gradient(90deg, #111, #6b7280);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
